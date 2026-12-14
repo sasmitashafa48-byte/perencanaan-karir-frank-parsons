@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perencanaan Karier Setelah SMK - Trait & Factor</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- html2canvas untuk Ekspor Kartu .PNG -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- SheetJS (xlsx) untuk Ekspor Rekapitulasi Admin -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- Three.js untuk Visualisasi & Simulasi 3D Interaktif -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1D4ED8',
+                        primaryDark: '#1E40AF',
+                        secondary: '#F59E0B',
+                        secondaryDark: '#D97706',
+                        bgbase: '#F1F5F9',
+                        textmain: '#1E293B',
+                        textsec: '#64748B'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #F1F5F9;
+            color: #1E293B;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', 'Roboto', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        }
+        /* Gaya Kartu & Tombol Depth */
+        .m3-card {
+            background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+            border-radius: 16px;
+            box-shadow: 0 6px 0 rgba(29, 78, 216, 0.12), 0 14px 28px rgba(29, 78, 216, 0.08);
+            border: 1px solid rgba(29, 78, 216, 0.15);
+            transform-style: preserve-3d;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+        }
+        .m3-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 0 rgba(29, 78, 216, 0.16), 0 20px 35px rgba(29, 78, 216, 0.12);
+        }
+        .m3-btn-primary {
+            background: linear-gradient(180deg, #3B82F6 0%, #1D4ED8 100%);
+            color: #FFFFFF;
+            border-radius: 14px;
+            box-shadow: 0 5px 0 #1E3A8A, 0 10px 18px rgba(29, 78, 216, 0.28);
+            transition: all 0.15s ease;
+        }
+        .m3-btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #1E3A8A, 0 14px 22px rgba(29, 78, 216, 0.34);
+        }
+        .m3-btn-primary:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #1E3A8A, 0 4px 8px rgba(29, 78, 216, 0.2);
+        }
+        .m3-btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .m3-btn-secondary {
+            background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 100%);
+            color: #FFFFFF;
+            border-radius: 14px;
+            box-shadow: 0 5px 0 #B45309, 0 10px 18px rgba(245, 158, 11, 0.3);
+            transition: all 0.15s ease;
+        }
+        .m3-btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #B45309, 0 14px 22px rgba(245, 158, 11, 0.36);
+        }
+        .m3-btn-secondary:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #B45309, 0 4px 8px rgba(245, 158, 11, 0.2);
+        }
+        .option-card {
+            border: 2px solid #E2E8F0;
+            border-radius: 14px;
+            box-shadow: 0 4px 0 #E2E8F0;
+            transition: all 0.15s ease;
+            cursor: pointer;
+        }
+        .option-card:hover {
+            border-color: #93C5FD;
+            background-color: #EFF6FF;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #BFDBFE;
+        }
+        .option-card.selected {
+            border-color: #1D4ED8;
+            background-color: #DBEAFE;
+            color: #1E40AF;
+            font-weight: 600;
+            transform: translateY(1px);
+            box-shadow: 0 3px 0 #1D4ED8;
+        }
+        .icon-3d {
+            box-shadow: inset 0 2px 4px rgba(255,255,255,0.6), 0 4px 0 rgba(29, 78, 216, 0.18);
+        }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #F4F7F6;
+            color: #1F2937;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', 'Roboto', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        }
+        /* Gaya Kartu & Tombol 3D Depth */
+        .m3-card {
+            background: linear-gradient(180deg, #FFFFFF 0%, #FAFCFB 100%);
+            border-radius: 16px;
+            box-shadow: 0 6px 0 rgba(15, 118, 110, 0.12), 0 14px 28px rgba(15, 118, 110, 0.08);
+            border: 1px solid rgba(15, 118, 110, 0.15);
+            transform-style: preserve-3d;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+        }
+        .m3-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 0 rgba(15, 118, 110, 0.16), 0 20px 35px rgba(15, 118, 110, 0.12);
+        }
+        .m3-btn-primary {
+            background: linear-gradient(180deg, #14B8A6 0%, #0F766E 100%);
+            color: #FFFFFF;
+            border-radius: 14px;
+            box-shadow: 0 5px 0 #0A524C, 0 10px 18px rgba(15, 118, 110, 0.28);
+            transition: all 0.15s ease;
+        }
+        .m3-btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #0A524C, 0 14px 22px rgba(15, 118, 110, 0.34);
+        }
+        .m3-btn-primary:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #0A524C, 0 4px 8px rgba(15, 118, 110, 0.2);
+        }
+        .m3-btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .m3-btn-secondary {
+            background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 100%);
+            color: #FFFFFF;
+            border-radius: 14px;
+            box-shadow: 0 5px 0 #B45309, 0 10px 18px rgba(245, 158, 11, 0.3);
+            transition: all 0.15s ease;
+        }
+        .m3-btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #B45309, 0 14px 22px rgba(245, 158, 11, 0.36);
+        }
+        .m3-btn-secondary:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #B45309, 0 4px 8px rgba(245, 158, 11, 0.2);
+        }
+        .option-card {
+            border: 2px solid #E5E7EB;
+            border-radius: 14px;
+            box-shadow: 0 4px 0 #E5E7EB;
+            transition: all 0.15s ease;
+            cursor: pointer;
+        }
+        .option-card:hover {
+            border-color: #5EEAD4;
+            background-color: #F0FDFA;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #99F6E4;
+        }
+        .option-card.selected {
+            border-color: #0F766E;
+            background-color: #CCFBF1;
+            color: #0F766E;
+            font-weight: 600;
+            transform: translateY(1px);
+            box-shadow: 0 3px 0 #0F766E;
+        }
+        .icon-3d {
+            box-shadow: inset 0 2px 4px rgba(255,255,255,0.6), 0 4px 0 rgba(15, 118, 110, 0.18);
+        }
+        #three-hero-container {
+            cursor: grab;
+        }
+        #three-hero-container:active {
+            cursor: grabbing;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media print {
+            body * { visibility: hidden; }
+            #printable-card, #printable-card * { visibility: visible; }
+            #printable-card {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+                border: 1px solid #ccc !important;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Header & Navigasi Utama -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200/80 shadow-xs no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <button onclick="navigateTo('beranda')" class="flex items-center gap-2.5 text-left group focus:outline-none cursor-pointer">
+                <div class="w-10 h-10 rounded-[14px] bg-primary text-white flex items-center justify-center shadow-sm group-hover:bg-primaryDark transition icon-3d">
+                    <i class="fa-solid fa-compass text-lg"></i>
+                </div>
+                <div>
+                    <span class="font-heading font-bold text-base sm:text-lg text-gray-900 block leading-tight">KarierSMK</span>
+                    <span class="text-[11px] text-textsec font-medium block">Trait & Factor • Frank Parsons</span>
+                </div>
+            </button>
+
+            <!-- Status Online/Offline & Sync Badge -->
+            <div class="flex items-center gap-2">
+                <div id="sync-status-badge" class="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200">
+                    <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                    <span id="sync-status-text">Online</span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-1 ml-2">
+                    <button onclick="navigateTo('beranda')" data-nav="beranda" class="nav-btn px-3 py-2 rounded-[12px] text-sm font-medium text-gray-600 hover:bg-gray-100 transition cursor-pointer">Beranda</button>
+                    <button onclick="navigateTo('minat')" data-nav="minat" class="nav-btn px-3 py-2 rounded-[12px] text-sm font-medium text-gray-600 hover:bg-gray-100 transition cursor-pointer">Tes Minat</button>
+                    <button onclick="navigateTo('perencanaan')" data-nav="perencanaan" class="nav-btn px-3 py-2 rounded-[12px] text-sm font-semibold text-primary bg-blue-50 hover:bg-blue-100 transition cursor-pointer">Perencanaan Karier</button>
+                    <button onclick="navigateTo('bakat')" data-nav="bakat" class="nav-btn px-3 py-2 rounded-[12px] text-sm font-medium text-gray-600 hover:bg-gray-100 transition cursor-pointer">Tes Bakat</button>
+                    <button onclick="navigateTo('tentang')" data-nav="tentang" class="nav-btn px-3 py-2 rounded-[12px] text-sm font-medium text-gray-600 hover:bg-gray-100 transition cursor-pointer">Tentang</button>
+                    <button onclick="navigateTo('profil')" data-nav="profil" class="nav-btn px-3 py-2 rounded-[12px] text-sm font-medium text-gray-600 hover:bg-gray-100 transition cursor-pointer">Profil</button>
+                    <button onclick="navigateTo('admin')" data-nav="admin" class="nav-btn ml-1 px-3 py-2 rounded-[12px] text-sm font-medium text-gray-500 hover:text-primary hover:bg-gray-100 transition cursor-pointer" title="Panel Admin">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </button>
+                </nav>
+            <button onclick="navigateTo('perencanaan')" data-nav="perencanaan" class="nav-btn-mobile w-full text-left px-3.5 py-2.5 rounded-[12px] text-sm font-semibold text-primary bg-blue-50 flex items-center gap-2.5">
+                <i class="fa-solid fa-clipboard-check w-5 text-center text-primary"></i> Perencanaan Karier (Utama)
+            </button>
+            <button onclick="navigateTo('bakat')" data-nav="bakat" class="nav-btn-mobile w-full text-left px-3.5 py-2.5 rounded-[12px] text-sm font-medium text-gray-700 hover:bg-gray-50 flex items-center gap-2.5">
+                <i class="fa-solid fa-bolt w-5 text-center text-amber-500"></i> Tes Bakat
+            </button>
+            <button onclick="navigateTo('tentang')" data-nav="tentang" class="nav-btn-mobile w-full text-left px-3.5 py-2.5 rounded-[12px] text-sm font-medium text-gray-700 hover:bg-gray-50 flex items-center gap-2.5">
+                <i class="fa-solid fa-book-open w-5 text-center text-blue-600"></i> Tentang Teori
+            </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-gray-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <button onclick="navigateTo('beranda')" data-nav="beranda" class="nav-btn-mobile w-full text-left px-3.5 py-2.5 rounded-[12px] text-sm font-medium text-gray-700 hover:bg-gray-50 flex items-center gap-2.5">
+                <i class="fa-solid fa-house w-5 text-center text-primary"></i> Beranda
+            </button>
+            <button onclick="navigateTo('minat')" data-nav="minat" class="nav-btn-mobile w-full text-left px-3.5 py-2.5 rounded-[12px] text-sm font-medium text-gray-700 hover:bg-gray-50 flex items-center gap-2.5">
+                <i class="fa-solid fa-heart w-5 text-center text-secondary"></i> Tes Minat
+            </button>
+            <button onclick="navigateTo('perencanaan')" data-nav="perencanaan" class="nav-btn-mobile w-full text-left px-3.5 py-2.5 rounded-[12px] text-sm font-semibold text-primary bg-teal-50 flex items-center gap-2.5">
+                <i class="fa-solid fa-clipboard-check w-5 text-center text-primary"></i> Perencanaan Karier (Utama)
+            </button>
+            <button onclick="navigateTo('bakat')" data-nav="bakat" class="nav-btn-mobile w-full text-left px-3.5 py-2.5 rounded-[12px] text-sm font-medium text-gray-700 hover:bg-gray-50 flex items-center gap-2.5">
+                <i class="fa-solid fa-bolt w-5 text-center text-amber-500"></i> Tes Bakat
+            </button>
+            <button onclick="navigateTo('tentang')" data-nav="tentang" class="nav-btn-mobile w-full text-left px-3.5 py-2.5 rounded-[12px] text-sm font-medium text-gray-700 hover:bg-gray-50 flex items-center gap-2.5">
+                <i class="fa-solid fa-book-open w-5 text-center text-teal-600"></i> Tentang Teori
+            </button>
+            <button onclick="navigateTo('profil')" data-nav="profil" class="nav-btn-mobile w-full text-left px-3.5 py-2.5 rounded-[12px] text-sm font-medium text-gray-700 hover:bg-gray-50 flex items-center gap-2.5">
+                <i class="fa-solid fa-users w-5 text-center text-indigo-600"></i> Profil Pengembang
+            </button>
+            <button onclick="navigateTo('admin')" data-nav="admin" class="nav-btn-mobile w-full text-left px-3.5 py-2.5 rounded-[12px] text-sm font-medium text-gray-600 hover:bg-gray-50 flex items-center gap-2.5 border-t border-gray-100 mt-2 pt-3">
+                <i class="fa-solid fa-shield-halved w-5 text-center text-gray-500"></i> Panel Admin & Rekap
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- ==================== VIEW 1: BERANDA ==================== -->
+        <section id="view-beranda" class="view-section fade-in space-y-6">
+            <!-- Hero Card Interaktif -->
+            <div class="m3-card p-6 sm:p-8 bg-gradient-to-br from-slate-900 via-primary to-blue-600 text-white border-none relative overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10">
+                    <div class="lg:col-span-7">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-xs text-blue-100 text-xs font-semibold mb-4 shadow-sm border border-white/20">
+                            <i class="fa-solid fa-graduation-cap text-amber-300"></i> Asesmen Interaktif • Khusus Siswa SMK
+                        </span>
+                        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3 leading-tight drop-shadow-sm">
+                            Perencanaan Karier Setelah SMK
+                        </h1>
+                        <p class="text-blue-50 text-sm sm:text-base leading-relaxed mb-6">
+                            Instrumen evaluasi berbasis teori <strong>Trait & Factor (Frank Parsons)</strong> untuk menyelaraskan <em>Informasi Diri (SI)</em> dan <em>Informasi Karier (CI)</em> dalam menentukan masa depan kuliah atau bekerja.
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="navigateTo('perencanaan')" class="m3-btn-secondary px-6 py-3.5 font-bold text-sm sm:text-base flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-play"></i> Mulai Tes Perencanaan Karier
+                            </button>
+                            <button onclick="navigateTo('tentang')" class="px-5 py-3.5 rounded-[14px] bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-sm transition flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-circle-info"></i> Pelajari Teori
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Kanvas Visualisasi Interaktif (Model Integrasi Trait & Factor) -->
+                    <div class="lg:col-span-5">
+                        <div class="relative rounded-[18px] bg-black/25 border border-white/20 backdrop-blur-xs p-2 shadow-2xl">
+                            <div id="three-hero-container" class="w-full h-56 sm:h-64 rounded-[14px] overflow-hidden"></div>
+                            <div class="flex items-center justify-between px-2 pt-2 pb-1 text-[11px] text-blue-100">
+                                <span><i class="fa-solid fa-hand-pointer mr-1 text-amber-300"></i>Geser/putar model Trait & Factor</span>
+                                <span class="font-semibold text-amber-300">SI • INT • CI</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Pengantar Section -->
+            <div class="m3-card p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-bold text-gray-800 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-play text-secondary"></i> Video Pengantar Perencanaan Karier
+                        </h2>
+                        <p class="text-xs sm:text-sm text-textsec">Simak penjelasan singkat sebelum memulai asesmen perencanaan karier Anda.</p>
+                    </div>
+                    <a href="https://drive.google.com/file/d/1tUpS-FJ9_iRxdNEw-X1R2WQk2aXyAjsI/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-primary hover:underline flex items-center gap-1 self-start sm:self-center">
+                        Buka di Google Drive <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+                <div class="relative w-full aspect-video rounded-[14px] overflow-hidden bg-gray-900 border border-gray-200 shadow-inner">
+                    <iframe
+                        src="https://drive.google.com/file/d/1tUpS-FJ9_iRxdNEw-X1R2WQk2aXyAjsI/preview"
+                        class="w-full h-full border-0"
+                        allow="autoplay; fullscreen"
+                        title="Video Pengantar Perencanaan Karier Setelah SMK">
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- 3 Aspek Utama Trait & Factor -->
+            <div>
+                <h2 class="text-lg font-bold text-gray-800 mb-3 px-1">Aspek yang Diukur dalam Instrumen</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="m3-card p-5 border-t-4 border-t-primary">
+                        <div class="w-11 h-11 rounded-[14px] bg-blue-50 text-primary icon-3d flex items-center justify-center text-xl mb-3">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-800 mb-1.5">1. Informasi Diri (SI)</h3>
+                        <p class="text-xs sm:text-sm text-textsec leading-relaxed">
+                            Pemahaman siswa mengenai minat, potensi kemampuan, nilai kebutuhan masa depan, serta peran dan tanggung jawab di keluarga. (8 Butir Pernyataan)
+                        </p>
+                    </div>
+                    <div class="m3-card p-5 border-t-4 border-t-secondary">
+                        <div class="w-11 h-11 rounded-[14px] bg-amber-50 text-secondary icon-3d flex items-center justify-center text-xl mb-3">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-800 mb-1.5">2. Informasi Karier (CI)</h3>
+                        <p class="text-xs sm:text-sm text-textsec leading-relaxed">
+                            Kesadaran dan keaktifan mencari informasi syarat masuk perguruan tinggi, peluang dunia kerja, serta sumber informasi karier yang valid. (8 Butir Pernyataan)
+                        </p>
+                    </div>
+                    <div class="m3-card p-5 border-t-4 border-t-indigo-600">
+                        <div class="w-11 h-11 rounded-[14px] bg-indigo-50 text-indigo-600 icon-3d flex items-center justify-center text-xl mb-3">
+                            <i class="fa-solid fa-puzzle-piece"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-800 mb-1.5">3. Integrasi SI–CI (INT)</h3>
+                        <p class="text-xs sm:text-sm text-textsec leading-relaxed">
+                            Kemampuan penalaran untuk menyelaraskan karakteristik pribadi dengan persyaratan jurusan kuliah maupun bidang pekerjaan. (4 Butir Pernyataan)
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Pendukung Cepat -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div onclick="navigateTo('minat')" class="m3-card p-5 flex items-center justify-between hover:border-primary/40 transition cursor-pointer group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-[14px] bg-amber-50 text-secondary icon-3d flex items-center justify-center text-xl group-hover:scale-105 transition">
+                            <i class="fa-solid fa-compass-drafting"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-800">Eksplorasi Tes Minat</h3>
+                            <p class="text-xs text-textsec">Kenali kecenderungan minat bidang studi & kerja</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-400 group-hover:text-primary transition"></i>
+                </div>
+
+                <div onclick="navigateTo('bakat')" class="m3-card p-5 flex items-center justify-between hover:border-primary/40 transition cursor-pointer group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-[14px] bg-blue-50 text-primary icon-3d flex items-center justify-center text-xl group-hover:scale-105 transition">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-800">Eksplorasi Tes Bakat</h3>
+                            <p class="text-xs text-textsec">Pemetaan potensi akademik & keterampilan teknis SMK</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-400 group-hover:text-primary transition"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: PERENCANAAN KARIER (FORM + KUIS + HASIL) ==================== -->
+        <section id="view-perencanaan" class="view-section hidden fade-in">
+
+            <!-- SUB-VIEW 2A: FORMULIR BIODATA -->
+            <div id="step-biodata" class="max-w-xl mx-auto">
+                <div class="m3-card p-6 sm:p-8">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-11 h-11 rounded-[14px] bg-blue-50 text-primary icon-3d flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-800">Identitas Peserta Tes</h2>
+                            <p class="text-xs sm:text-sm text-textsec">Lengkapi seluruh data di bawah ini sebelum memulai 20 pernyataan.</p>
+                        </div>
+                    </div>
+
+                    <form id="biodata-form" onsubmit="startQuiz(event)" class="space-y-4">
+                        <div>
+                            <label for="input-nama" class="block text-sm font-semibold text-gray-700 mb-1.5">Nama Lengkap <span class="text-red-500">*</span></label>
+                            <input type="text" id="input-nama" required placeholder="Contoh: Ahmad Fauzan" class="w-full px-4 py-3 rounded-[14px] border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none text-sm transition">
+                        </div>
+
+                        <div>
+                            <label for="input-sekolah" class="block text-sm font-semibold text-gray-700 mb-1.5">Asal Sekolah (SMK) <span class="text-red-500">*</span></label>
+                            <input type="text" id="input-sekolah" required placeholder="Contoh: SMKN 1 Klaten" class="w-full px-4 py-3 rounded-[14px] border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none text-sm transition">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="input-kelas" class="block text-sm font-semibold text-gray-700 mb-1.5">Kelas <span class="text-red-500">*</span></label>
+                                <select id="input-kelas" required class="w-full px-4 py-3 rounded-[14px] border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none text-sm bg-white transition">
+                                    <option value="">-- Pilih Kelas --</option>
+                                    <option value="X">Kelas X (Sepuluh)</option>
+                                    <option value="XI">Kelas XI (Sebelas)</option>
+                                    <option value="XII">Kelas XII (Dua Belas)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="input-jurusan" class="block text-sm font-semibold text-gray-700 mb-1.5">Jurusan / Kompetensi Keahlian <span class="text-red-500">*</span></label>
+                                <input type="text" id="input-jurusan" required placeholder="Contoh: TKJ / Akuntansi / TKR" class="w-full px-4 py-3 rounded-[14px] border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none text-sm transition">
+                            </div>
+                        </div>
+
+                        <div class="pt-3 flex items-center justify-between gap-3">
+                            <button type="button" onclick="navigateTo('beranda')" class="px-5 py-3 rounded-[14px] border border-gray-300 text-gray-600 font-semibold text-sm hover:bg-gray-50 transition cursor-pointer">
+                                Batal
+                            </button>
+                            <button type="submit" class="m3-btn-primary flex-1 py-3 px-6 font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
+                                Mulai Menjawab Soal <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- SUB-VIEW 2B: HALAMAN TES (1 PERNYATAAN PER LAYAR) -->
+            <div id="step-quiz" class="hidden max-w-2xl mx-auto">
+                <div class="m3-card p-6 sm:p-8">
+                    <!-- Progress Header -->
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between text-xs sm:text-sm font-semibold mb-2">
+                            <span class="text-primary">Pernyataan <span id="q-current">1</span> dari 20</span>
+                            <span id="q-percent" class="text-textsec">5%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden">
+                            <div id="q-progress-bar" class="h-full bg-primary rounded-full transition-all duration-300" style="width: 5%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Statement Text -->
+                    <div class="min-h-[110px] flex items-center mb-6">
+                        <p id="q-text" class="text-lg sm:text-xl font-bold text-gray-800 leading-relaxed">
+                            Memuat pernyataan...
+                        </p>
+                    </div>
+
+                    <!-- 4 Pilihan Skala Likert -->
+                    <div id="q-options" class="space-y-3 mb-8">
+                        <!-- Rendered via JS -->
+                    </div>
+
+                    <!-- Navigasi Kembali / Lanjut -->
+                    <div class="flex items-center justify-between gap-3 pt-4 border-t border-gray-100">
+                        <button id="btn-prev-q" onclick="prevQuestion()" class="px-5 py-3 rounded-[14px] border border-gray-300 text-gray-700 font-semibold text-sm hover:bg-gray-50 transition flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-arrow-left"></i> Kembali
+                        </button>
+                        <button id="btn-next-q" onclick="nextQuestion()" disabled class="m3-btn-primary px-6 py-3 font-bold text-sm sm:text-base flex items-center gap-2 cursor-pointer">
+                            <span id="btn-next-text">Lanjut</span> <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-VIEW 2C: HALAMAN HASIL & KARTU SKORING -->
+            <div id="step-result" class="hidden max-w-2xl mx-auto space-y-5">
+                <!-- Kartu Skoring (Target Ekspor PNG & Print) -->
+                <div id="printable-card" class="m3-card p-6 sm:p-8 bg-white border border-gray-200">
+                    <!-- Header Kartu -->
+                    <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-gray-100">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-primary text-xs font-bold mb-1.5">
+                                KARTU HASIL PERENCANAAN KARIER
+                            </span>
+                            <h2 id="res-nama" class="text-xl sm:text-2xl font-extrabold text-gray-900">Nama Siswa</h2>
+                            <p id="res-info" class="text-xs sm:text-sm text-textsec mt-0.5">SMK • Kelas XII • Jurusan</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-[11px] text-textsec block">Waktu Asesmen</span>
+                            <span id="res-waktu" class="text-xs font-semibold text-gray-700">-</span>
+                        </div>
+                    </div>
+
+                    <!-- Skor Utama & Kategori -->
+                    <div class="my-6 p-5 rounded-[14px] bg-gradient-to-r from-blue-50 to-indigo-50/70 border border-blue-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="text-center sm:text-left">
+                            <span class="text-xs font-semibold text-primary uppercase tracking-wider">Tingkat Kesiapan Karier</span>
+                            <div id="res-kategori" class="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-0.5">Sangat Baik</div>
+                            <p id="res-interpretasi" class="text-xs sm:text-sm text-gray-700 mt-1">Pemahaman sangat matang; susun langkah konkret.</p>
+                        </div>
+                        <div class="flex flex-col items-center justify-center bg-white px-6 py-4 rounded-[14px] shadow-xs border border-blue-100 min-w-[130px]">
+                            <span id="res-persentase" class="text-3xl sm:text-4xl font-extrabold text-primary">85%</span>
+                            <span id="res-skor-total" class="text-xs font-medium text-textsec mt-0.5">Skor: 68 / 80</span>
+                        </div>
+                    </div>
+
+                    <!-- Rincian 3 Bar Skor per Aspek -->
+                    <div class="space-y-4 mb-6">
+                        <h3 class="text-sm font-bold text-gray-800 uppercase tracking-wide">Rincian Skor Per Aspek (Trait & Factor)</h3>
+
+                        <!-- SI -->
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1">
+                                <span class="text-gray-700">1. Informasi Diri (Self-Information / SI)</span>
+                                <span id="res-si-label" class="text-primary">28 / 32 (87.5%)</span>
+                            </div>
+                            <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden">
+                                <div id="res-si-bar" class="h-full bg-primary rounded-full" style="width: 87.5%"></div>
+                            </div>
+                        </div>
+
+                        <!-- CI -->
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1">
+                                <span class="text-gray-700">2. Informasi Karier (Career Information / CI)</span>
+                                <span id="res-ci-label" class="text-secondary">26 / 32 (81.3%)</span>
+                            </div>
+                            <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden">
+                                <div id="res-ci-bar" class="h-full bg-secondary rounded-full" style="width: 81.3%"></div>
+                            </div>
+                        </div>
+
+                        <!-- INT -->
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1">
+                                <span class="text-gray-700">3. Integrasi SI–CI (Integration / INT)</span>
+                                <span id="res-int-label" class="text-indigo-600">14 / 16 (87.5%)</span>
+                            </div>
+                            <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden">
+                                <div id="res-int-bar" class="h-full bg-indigo-600 rounded-full" style="width: 87.5%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rekomendasi Pengembangan (2 Aspek Terendah) -->
+                    <div class="p-4 sm:p-5 rounded-[14px] bg-amber-50/80 border border-amber-200/80">
+                        <h4 class="text-sm font-bold text-amber-900 flex items-center gap-2 mb-2">
+                            <i class="fa-solid fa-lightbulb text-secondary"></i> Rekomendasi Tindak Lanjut (Prioritas Pengembangan)
+                        </h4>
+                        <ul id="res-rekomendasi-list" class="space-y-2 text-xs sm:text-sm text-amber-950 list-disc pl-5">
+                            <!-- Diisi otomatis via JS -->
+                        </ul>
+                    </div>
+
+                    <!-- Footer Kartu -->
+                    <div class="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between text-[11px] text-textsec">
+                        <span>Instrumen Perencanaan Karier Setelah SMK • Teori Frank Parsons</span>
+                        <span id="res-sync-note" class="font-medium text-primary">Tersimpan</span>
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi Hasil -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 no-print">
+                    <button onclick="downloadResultPNG()" class="m3-btn-primary py-3 px-4 font-bold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-image"></i> Unduh Kartu (.PNG)
+                    </button>
+                    <button onclick="window.print()" class="m3-btn-secondary py-3 px-4 font-bold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-print"></i> Cetak / Simpan PDF
+                    </button>
+                    <button onclick="navigateTo('beranda')" class="py-3 px-4 rounded-[14px] bg-white border border-gray-300 text-gray-700 font-bold text-sm hover:bg-gray-50 transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-house"></i> Kembali ke Beranda
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 3: TES MINAT ==================== -->
+        <section id="view-minat" class="view-section hidden fade-in space-y-6">
+            <div class="m3-card p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-11 h-11 rounded-[14px] bg-amber-50 text-secondary icon-3d flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-gray-800">Tes Minat Karier Siswa SMK</h2>
+                        <p class="text-xs sm:text-sm text-textsec">Pilih aktivitas yang paling Anda sukai untuk mengenali kecenderungan minat kerja dan kuliah (Informasi Diri).</p>
+                    </div>
+                </div>
+
+                <div id="minat-quiz-container" class="space-y-4 mt-6">
+                    <!-- Rendered via JS -->
+                </div>
+
+                <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-gray-100">
+                    <button onclick="resetMinat()" class="px-4 py-2.5 rounded-[14px] border border-gray-300 text-sm font-semibold text-gray-600 hover:bg-gray-50 cursor-pointer">
+                        Reset Pilihan
+                    </button>
+                    <button onclick="calculateMinat()" class="m3-btn-secondary px-6 py-2.5 text-sm font-bold cursor-pointer">
+                        Lihat Hasil Minat
+                    </button>
+                </div>
+
+                <div id="minat-result-box" class="hidden mt-6 p-5 rounded-[14px] bg-blue-50 border border-blue-200">
+                    <h3 class="font-bold text-primary text-base mb-1">Kecenderungan Minat Utama Anda:</h3>
+                    <p id="minat-result-title" class="text-xl font-extrabold text-gray-900 mb-2">-</p>
+                    <p id="minat-result-desc" class="text-sm text-gray-700 mb-4">-</p>
+                    <button onclick="navigateTo('perencanaan')" class="m3-btn-primary px-5 py-2.5 text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer">
+                        Lanjut ke Tes Perencanaan Karier Utama <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 4: TES BAKAT ==================== -->
+        <section id="view-bakat" class="view-section hidden fade-in space-y-6">
+            <div class="m3-card p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-11 h-11 rounded-[14px] bg-blue-50 text-primary icon-3d flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-gray-800">Pemetaan Bakat & Potensi SMK</h2>
+                        <p class="text-xs sm:text-sm text-textsec">Evaluasi mandiri kekuatan keterampilan teknis dan akademik untuk mendukung pilihan kuliah maupun dunia kerja.</p>
+                    </div>
+                </div>
+
+                <div id="bakat-quiz-container" class="space-y-4 mt-6">
+                    <!-- Rendered via JS -->
+                </div>
+
+                <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-gray-100">
+                    <button onclick="resetBakat()" class="px-4 py-2.5 rounded-[14px] border border-gray-300 text-sm font-semibold text-gray-600 hover:bg-gray-50 cursor-pointer">
+                        Reset Pilihan
+                    </button>
+                    <button onclick="calculateBakat()" class="m3-btn-primary px-6 py-2.5 text-sm font-bold cursor-pointer">
+                        Analisis Potensi Bakat
+                    </button>
+                </div>
+
+                <div id="bakat-result-box" class="hidden mt-6 p-5 rounded-[14px] bg-amber-50 border border-amber-200">
+                    <h3 class="font-bold text-amber-800 text-base mb-1">Bakat Dominan Anda:</h3>
+                    <p id="bakat-result-title" class="text-xl font-extrabold text-gray-900 mb-2">-</p>
+                    <p id="bakat-result-desc" class="text-sm text-gray-700 mb-4">-</p>
+                    <button onclick="navigateTo('perencanaan')" class="m3-btn-secondary px-5 py-2.5 text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer">
+                        Ukur Kesiapan Perencanaan Karier <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 5: TENTANG TEORI & SKALA ==================== -->
+        <section id="view-tentang" class="view-section hidden fade-in space-y-6">
+            <div class="m3-card p-6 sm:p-8 space-y-5">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-[14px] bg-blue-50 text-primary icon-3d flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-gray-800">Landasan Teori: Trait & Factor (Frank Parsons)</h2>
+                        <p class="text-xs sm:text-sm text-textsec">Dasar konseptual pengembangan instrumen perencanaan karier siswa SMK</p>
+                    </div>
+                </div>
+
+                <div class="text-sm sm:text-base text-gray-700 leading-relaxed space-y-3">
+                    <p>
+                        Teori <strong>Trait & Factor</strong> yang dipelopori oleh <strong>Frank Parsons (1909)</strong> dalam karyanya <em>Choosing a Vocation</em> menyatakan bahwa pemilihan karier yang tepat dan memuaskan terjadi apabila individu mampu mencocokkan karakteristik dirinya (<em>traits</em>) dengan tuntutan serta karakteristik dunia kerja atau pendidikan lanjutan (<em>factors</em>).
+                    </p>
+                    <p>
+                        Menurut Frank Parsons, pengambilan keputusan karier yang rasional mencakup tiga langkah fundamental:
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 my-3">
+                        <div class="p-4 rounded-[14px] bg-blue-50/70 border border-blue-100">
+                            <span class="font-bold text-primary block mb-1">1. Pemahaman Diri (SI)</span>
+                            <span class="text-xs sm:text-sm text-gray-700">Pemahaman yang jelas tentang bakat, kemampuan, minat, ambisi, sumber daya, dan keterbatasan diri sendiri.</span>
+                        </div>
+                        <div class="p-4 rounded-[14px] bg-amber-50/70 border border-amber-100">
+                            <span class="font-bold text-amber-700 block mb-1">2. Pengetahuan Karier (CI)</span>
+                            <span class="text-xs sm:text-sm text-gray-700">Pengetahuan tentang syarat keberhasilan, keuntungan, peluang, dan prospek berbagai bidang pekerjaan maupun jurusan kuliah.</span>
+                        </div>
+                        <div class="p-4 rounded-[14px] bg-indigo-50/70 border border-indigo-100">
+                            <span class="font-bold text-indigo-700 block mb-1">3. Penalaran Sejati (INT)</span>
+                            <span class="text-xs sm:text-sm text-gray-700">Kemampuan memadukan (mengintegrasikan) hubungan antara pemahaman diri dan informasi karier secara logis.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabel Skala & Kategori Penilaian -->
+            <div class="m3-card p-6 sm:p-8">
+                <h3 class="text-lg font-bold text-gray-800 mb-3">Skala & Kategori Penilaian Instrumen</h3>
+                <p class="text-xs sm:text-sm text-textsec mb-4">
+                    Instrumen terdiri dari <strong>20 pernyataan</strong> (10 <em>Favorable</em> berbobot 4–3–2–1 dan 10 <em>Unfavorable</em> berbobot 1–2–3–4) dengan rentang skor total 20 hingga 80.
+                </p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-gray-50 border-b border-gray-200 text-gray-700">
+                                <th class="py-3 px-4 font-bold rounded-tl-[10px]">Rentang Persentase</th>
+                                <th class="py-3 px-4 font-bold">Kategori</th>
+                                <th class="py-3 px-4 font-bold rounded-tr-[10px]">Interpretasi & Makna</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr>
+                                <td class="py-3 px-4 font-semibold text-primary">≥ 81,25%</td>
+                                <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 font-bold text-xs">Sangat Baik</span></td>
+                                <td class="py-3 px-4 text-gray-700">Pemahaman sangat matang; susun langkah konkret menuju kuliah atau kerja.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-semibold text-indigo-700">62,5% – 81,24%</td>
+                                <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 font-bold text-xs">Baik</span></td>
+                                <td class="py-3 px-4 text-gray-700">Pemahaman baik; lengkapi aspek yang masih lemah agar keputusan semakin mantap.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-semibold text-amber-700">43,75% – 62,49%</td>
+                                <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs">Cukup</span></td>
+                                <td class="py-3 px-4 text-gray-700">Perlu eksplorasi diri dan pencarian informasi karier yang lebih mendalam.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-semibold text-red-700">&lt; 43,75%</td>
+                                <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full bg-red-100 text-red-800 font-bold text-xs">Perlu Dikembangkan</span></td>
+                                <td class="py-3 px-4 text-gray-700">Perlu pendampingan intensif (konseling BK), mulai dari mengenali minat dasar.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-5 pt-4 border-t border-gray-100 flex justify-between items-center text-xs text-textsec">
+                    <span>Versi Aplikasi: <strong>v1.4.0 (Hybrid Edition)</strong></span>
+                    <span>Lisensi Edukasi Bimbingan & Konseling SMK</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 6: PROFIL PENGEMBANG ==================== -->
+        <section id="view-profil" class="view-section hidden fade-in space-y-6">
+            <div class="m3-card p-6 sm:p-8 text-center">
+                <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-primary text-xs font-bold mb-2">TIM PENGEMBANG INSTRUMEN</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900">Profil Pengembang Aplikasi</h2>
+                <p class="text-xs sm:text-sm text-textsec max-w-xl mx-auto mt-1">
+                    Dikembangkan untuk membantu siswa Sekolah Menengah Kejuruan (SMK) dalam merencanakan pilihan studi lanjut maupun karier profesional setelah lulus.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                    <!-- Pengembang 1: Devi Mustikasari -->
+                    <div class="p-6 rounded-[14px] bg-gray-50/80 border border-gray-200/80 flex flex-col items-center hover:shadow-md transition">
+                        <div class="relative w-28 h-28 rounded-full overflow-hidden border-4 border-white shadow-md mb-4 bg-white group">
+                            <img id="foto-devi" src="devi.jpg" alt="Devi Mustikasari"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/300x360/1D4ED8/FFFFFF?text=Devi+Mustikasari';"
+                                 class="w-full h-full object-cover object-top">
+                            <label for="upload-devi" title="Unggah foto Devi Mustikasari" class="absolute inset-0 bg-black/50 text-white opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center text-[10px] font-semibold cursor-pointer transition">
+                                <i class="fa-solid fa-camera text-sm mb-0.5"></i> Ganti Foto
+                            </label>
+                            <input type="file" id="upload-devi" accept="image/*" class="hidden" onchange="updateProfilePhoto('devi', this)">
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900">Devi Mustikasari</h3>
+                        <span class="text-xs font-semibold text-primary bg-blue-50 px-3 py-1 rounded-full mt-1">Tim Pengembang</span>
+                        <p class="text-xs text-textsec mt-3 leading-relaxed">
+                            Perancang Instrumen & Analisis Teori Trait & Factor Perencanaan Karier SMK.
+                        </p>
+                    </div>
+
+                    <!-- Pengembang 2: Sasmita Shafa R -->
+                    <div class="p-6 rounded-[14px] bg-gray-50/80 border border-gray-200/80 flex flex-col items-center hover:shadow-md transition">
+                        <div class="relative w-28 h-28 rounded-full overflow-hidden border-4 border-white shadow-md mb-4 bg-white group">
+                            <img id="foto-sasmita" src="sasmita.jpg" alt="Sasmita Shafa R"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/300x360/F59E0B/FFFFFF?text=Sasmita+Shafa+R';"
+                                 class="w-full h-full object-cover object-top">
+                            <label for="upload-sasmita" title="Unggah foto Sasmita Shafa R" class="absolute inset-0 bg-black/50 text-white opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center text-[10px] font-semibold cursor-pointer transition">
+                                <i class="fa-solid fa-camera text-sm mb-0.5"></i> Ganti Foto
+                            </label>
+                            <input type="file" id="upload-sasmita" accept="image/*" class="hidden" onchange="updateProfilePhoto('sasmita', this)">
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900">Sasmita Shafa R</h3>
+                        <span class="text-xs font-semibold text-amber-700 bg-amber-50 px-3 py-1 rounded-full mt-1">Tim Pengembang</span>
+                        <p class="text-xs text-textsec mt-3 leading-relaxed">
+                            Pengembang Konten Edukasi Karier, Kisi-Kisi Butir Pernyataan & Interpretasi Skor.
+                        </p>
+                    </div>
+
+                    <!-- Pengembang 3: Diah Rahmawati -->
+                    <div class="p-6 rounded-[14px] bg-gray-50/80 border border-gray-200/80 flex flex-col items-center hover:shadow-md transition">
+                        <div class="relative w-28 h-28 rounded-full overflow-hidden border-4 border-white shadow-md mb-4 bg-white group">
+                            <img id="foto-diah" src="diah.jpg" alt="Diah Rahmawati"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/300x360/4F46E5/FFFFFF?text=Diah+Rahmawati';"
+                                 class="w-full h-full object-cover object-top">
+                            <label for="upload-diah" title="Unggah foto Diah Rahmawati" class="absolute inset-0 bg-black/50 text-white opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center text-[10px] font-semibold cursor-pointer transition">
+                                <i class="fa-solid fa-camera text-sm mb-0.5"></i> Ganti Foto
+                            </label>
+                            <input type="file" id="upload-diah" accept="image/*" class="hidden" onchange="updateProfilePhoto('diah', this)">
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900">Diah Rahmawati</h3>
+                        <span class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full mt-1">Tim Pengembang</span>
+                        <p class="text-xs text-textsec mt-3 leading-relaxed">
+                            Perancang Media Interaktif, Validasi Instrumen & Sistem Rekomendasi Karier.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 7: ADMIN DASHBOARD ==================== -->
+        <section id="view-admin" class="view-section hidden fade-in space-y-6">
+            <!-- Login PIN Gate -->
+            <div id="admin-login-box" class="max-w-md mx-auto m3-card p-6 sm:p-8 text-center">
+                <div class="w-14 h-14 rounded-[14px] bg-blue-50 text-primary icon-3d flex items-center justify-center text-2xl mx-auto mb-4">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h2 class="text-xl font-bold text-gray-900 mb-1">Akses Panel Admin</h2>
+                <p class="text-xs sm:text-sm text-textsec mb-5">Masukkan PIN keamanan untuk mengelola data responden dan ekspor rekapitulasi.</p>
+                <form onsubmit="verifyAdminPin(event)" class="space-y-4">
+                    <input type="password" id="admin-pin-input" maxlength="8" required placeholder="••••••" class="w-full text-center tracking-widest text-xl font-bold px-4 py-3 rounded-[14px] border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none">
+                    <button type="submit" class="m3-btn-primary w-full py-3 font-bold text-sm cursor-pointer">
+                        Masuk ke Dashboard
+                    </button>
+                </form>
+            </div>
+
+            <!-- Main Admin Panel -->
+            <div id="admin-dashboard-content" class="hidden space-y-6">
+                <!-- Header & Tombol Ekspor -->
+                <div class="m3-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-900">Dashboard Rekapitulasi Responden</h2>
+                        <p class="text-xs sm:text-sm text-textsec">Pantau hasil asesmen siswa, sinkronisasi Google Sheets, dan unduh laporan Excel.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="fetchFromGoogleSheets()" class="px-4 py-2.5 rounded-[14px] bg-blue-50 border border-blue-200 text-primary font-bold text-xs sm:text-sm hover:bg-blue-100 transition flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-down"></i> Tarik Data Sheets
+                        </button>
+                        <button onclick="syncPendingData(true)" class="px-4 py-2.5 rounded-[14px] bg-amber-50 border border-amber-200 text-amber-800 font-bold text-xs sm:text-sm hover:bg-amber-100 transition flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-rotate"></i> Kirim Antrean (<span id="pending-count">0</span>)
+                        </button>
+                        <button onclick="exportToExcel()" class="m3-btn-primary px-4 py-2.5 font-bold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-file-excel"></i> Ekspor .XLSX
+                        </button>
+                        <button onclick="logoutAdmin()" class="px-3.5 py-2.5 rounded-[14px] border border-gray-300 text-gray-600 text-xs sm:text-sm font-semibold hover:bg-gray-50 cursor-pointer">
+                            Keluar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Statistik Ringkas -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="m3-card p-4">
+                        <span class="text-xs text-textsec font-medium">Total Responden</span>
+                        <div id="stat-total" class="text-2xl font-extrabold text-gray-900 mt-1">0</div>
+                    </div>
+                    <div class="m3-card p-4">
+                        <span class="text-xs text-textsec font-medium">Rata-rata Skor</span>
+                        <div id="stat-avg" class="text-2xl font-extrabold text-primary mt-1">0%</div>
+                    </div>
+                    <div class="m3-card p-4">
+                        <span class="text-xs text-textsec font-medium">Kategori Sangat Baik</span>
+                        <div id="stat-sangat-baik" class="text-2xl font-extrabold text-indigo-600 mt-1">0</div>
+                    </div>
+                    <div class="m3-card p-4">
+                        <span class="text-xs text-textsec font-medium">Antrean Offline</span>
+                        <div id="stat-pending" class="text-2xl font-extrabold text-secondary mt-1">0</div>
+                    </div>
+                </div>
+
+                <!-- Pengaturan Koneksi Google Apps Script -->
+                <div class="m3-card p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <h3 class="text-sm font-bold text-gray-800 flex items-center gap-2">
+                            <i class="fa-solid fa-table text-blue-600"></i> Integrasi Google Sheets (Apps Script Web App URL)
+                        </h3>
+                        <div class="flex items-center gap-3">
+                            <button onclick="copyShareableStudentLink()" class="text-xs font-semibold text-amber-700 hover:underline flex items-center gap-1 cursor-pointer">
+                                <i class="fa-solid fa-link"></i> Salin Link Siswa Terkoneksi
+                            </button>
+                            <button onclick="toggleGasGuide()" class="text-xs font-semibold text-primary hover:underline flex items-center gap-1 cursor-pointer">
+                                <i class="fa-solid fa-code"></i> Lihat Kode Apps Script
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="url" id="gas-url-input" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-4 py-2.5 rounded-[14px] border border-gray-300 text-xs sm:text-sm focus:border-primary outline-none">
+                        <button onclick="saveGasUrl()" class="m3-btn-primary px-5 py-2.5 text-xs sm:text-sm font-bold cursor-pointer">
+                            Simpan URL
+                        </button>
+                        <button onclick="testGasConnection()" class="px-4 py-2.5 rounded-[14px] border border-blue-200 bg-blue-50 text-primary text-xs sm:text-sm font-bold hover:bg-blue-100 cursor-pointer">
+                            Uji Koneksi
+                        </button>
+                    </div>
+
+                    <!-- Panduan & Kode Google Apps Script -->
+                    <div id="gas-guide-box" class="hidden mt-4 p-4 rounded-[14px] bg-gray-900 text-gray-100 text-xs space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-blue-300">Kode Google Apps Script (Salin & Tempel di Google Sheets → Ekstensi → Apps Script):</span>
+                            <button onclick="copyGasScriptCode()" class="px-3 py-1.5 rounded-lg bg-primary text-white font-semibold hover:bg-primaryDark cursor-pointer">
+                                <i class="fa-solid fa-copy mr-1"></i> Salin Kode
+                            </button>
+                        </div>
+                        <pre id="gas-script-template" class="overflow-x-auto p-3 rounded-lg bg-black/50 text-[11px] leading-relaxed text-sky-300 font-mono">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  if (sheet.getLastRow() === 0) {
+    var headers = ['ID', 'Waktu', 'Nama', 'Sekolah', 'Kelas', 'Jurusan', 'Skor SI', 'Skor CI', 'Skor INT', 'Skor Total', 'Persentase', 'Kategori', 'Rekomendasi'];
+    for (var i = 1; i &lt;= 20; i++) headers.push('Q' + i);
+    sheet.appendRow(headers);
+  }
+  var row = [
+    data.id, data.timestamp, data.nama, data.sekolah, data.kelas, data.jurusan,
+    data.si, data.ci, data.intScore, data.total, data.percentage + '%',
+    data.category, (data.recommendations || []).join(' | ')
+  ];
+  var ans = data.answers || [];
+  for (var j = 0; j &lt; 20; j++) {
+    row.push(ans[j] !== undefined ? ans[j] : '');
+  }
+  sheet.appendRow(row);
+  return ContentService.createTextOutput(JSON.stringify({ status: 'success' })).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var rows = sheet.getDataRange().getValues();
+  var result = [];
+  for (var i = 1; i &lt; rows.length; i++) {
+    var r = rows[i];
+    var ans = [];
+    for (var j = 13; j &lt; 33; j++) {
+      if (r[j] !== '' &amp;&amp; r[j] !== undefined) ans.push(Number(r[j]));
+    }
+    result.push({
+      id: r[0], timestamp: r[1], nama: r[2], sekolah: r[3], kelas: r[4], jurusan: r[5],
+      si: Number(r[6]), ci: Number(r[7]), intScore: Number(r[8]), total: Number(r[9]),
+      percentage: parseFloat(String(r[10]).replace('%', '')),
+      category: r[11],
+      recommendations: String(r[12] || '').split(' | ').filter(Boolean),
+      answers: ans,
+      synced: true
+    });
+  }
+  return ContentService.createTextOutput(JSON.stringify(result)).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+                        <p class="text-gray-300 leading-relaxed">
+                            <strong>Langkah Publikasi:</strong> Klik tombol biru <em>Terapkan (Deploy) → Penerapan baru (New deployment)</em> → Pilih jenis <em>Aplikasi web (Web app)</em> → Jalankan sebagai: <em>Saya (Me)</em> → Yang memiliki akses: <em>Siapa saja (Anyone)</em> → Klik <em>Terapkan</em>, lalu salin URL Aplikasi Web dan tempel di kolom atas.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Filter & Tabel Data -->
+                <div class="m3-card p-5 overflow-hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select id="filter-kategori" onchange="renderAdminTable()" class="px-3.5 py-2 rounded-[12px] border border-gray-300 text-xs sm:text-sm bg-white outline-none">
+                                <option value="ALL">Semua Kategori</option>
+                                <option value="Sangat Baik">Sangat Baik</option>
+                                <option value="Baik">Baik</option>
+                                <option value="Cukup">Cukup</option>
+                                <option value="Perlu Dikembangkan">Perlu Dikembangkan</option>
+                            </select>
+                            <input type="text" id="filter-search" oninput="renderAdminTable()" placeholder="Cari nama / sekolah..." class="px-3.5 py-2 rounded-[12px] border border-gray-300 text-xs sm:text-sm outline-none">
+                        </div>
+                        <button onclick="clearAllRecords()" class="text-xs font-semibold text-red-600 hover:underline self-start sm:self-center cursor-pointer">
+                            <i class="fa-solid fa-trash-can mr-1"></i> Hapus Semua Data
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-gray-50 border-b border-gray-200 text-gray-700">
+                                    <th class="py-3 px-3 font-bold">Nama & Sekolah</th>
+                                    <th class="py-3 px-3 font-bold">Kelas/Jurusan</th>
+                                    <th class="py-3 px-3 font-bold">SI / CI / INT</th>
+                                    <th class="py-3 px-3 font-bold">Skor</th>
+                                    <th class="py-3 px-3 font-bold">Kategori</th>
+                                    <th class="py-3 px-3 font-bold">Status</th>
+                                    <th class="py-3 px-3 font-bold text-right">Detail & Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-table-body" class="divide-y divide-gray-100">
+                                <!-- Rendered via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modal Detail Jawaban Siswa (Admin) -->
+        <div id="answer-detail-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+            <div class="bg-white rounded-[16px] max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+                <div class="p-5 border-b border-gray-100 flex items-center justify-between">
+                    <div>
+                        <h3 id="modal-student-name" class="text-lg font-bold text-gray-900">Detail Jawaban Siswa</h3>
+                        <p id="modal-student-meta" class="text-xs text-textsec">-</p>
+                    </div>
+                    <button onclick="closeAnswerModal()" class="w-9 h-9 rounded-full hover:bg-gray-100 text-gray-500 flex items-center justify-center cursor-pointer">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+                <div id="modal-answers-list" class="p-5 overflow-y-auto space-y-2.5 text-xs sm:text-sm">
+                    <!-- Diisi via JS -->
+                </div>
+                <div class="p-4 border-t border-gray-100 bg-gray-50 flex justify-end">
+                    <button onclick="closeAnswerModal()" class="m3-btn-primary px-5 py-2 text-xs sm:text-sm font-bold cursor-pointer">Tutup</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200/80 py-5 mt-8 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-textsec">
+            <p>© 2025 <strong>Perencanaan Karier Setelah SMK</strong> • Berbasis Teori <em>Trait & Factor</em> (Frank Parsons).</p>
+            <p>Mode Offline-Ready & Sinkronisasi Cloud</p>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // 1. BANK SOAL 20 PERNYATAAN (SESUAI SPESIFIKASI TRAIT & FACTOR FRANK PARSONS)
+        const QUESTIONS = [
+            { id: 1, text: "Saya tahu apa yang ingin saya dapatkan dari pilihan karier saya, baik kuliah maupun bekerja.", aspect: "SI", type: "Favorable" },
+            { id: 2, text: "Saya sadar bahwa pilihan kuliah atau bekerja akan memengaruhi tugas dan peran saya di keluarga dan lingkungan sekitar.", aspect: "SI", type: "Favorable" },
+            { id: 3, text: "Saya tahu bidang pekerjaan atau jurusan kuliah yang cocok dengan minat saya.", aspect: "SI", type: "Favorable" },
+            { id: 4, text: "Saya mencari tahu syarat masuk kuliah dan syarat melamar kerja.", aspect: "SI", type: "Favorable" },
+            { id: 5, text: "Saya sadar bahwa mencari informasi tentang kuliah dan dunia kerja itu penting sebelum lulus SMK.", aspect: "CI", type: "Favorable" },
+            { id: 6, text: "Saya tertarik mempelajari informasi tentang pilihan kampus dan peluang kerja.", aspect: "CI", type: "Favorable" },
+            { id: 7, text: "Saya tahu dari mana saya bisa mendapat informasi untuk membantu menentukan pilihan kuliah atau bekerja.", aspect: "CI", type: "Favorable" },
+            { id: 8, text: "Saya berusaha mempersiapkan diri untuk mencapai pilihan karier yang sudah saya tentukan, baik kuliah maupun bekerja.", aspect: "CI", type: "Favorable" },
+            { id: 9, text: "Saya mencari tahu kemampuan dan syarat yang diperlukan untuk kuliah atau bekerja sesuai keinginan saya.", aspect: "INT", type: "Favorable" },
+            { id: 10, text: "Saya memikirkan minat, kemampuan, dan keadaan diri saya sebelum memutuskan untuk kuliah atau bekerja.", aspect: "INT", type: "Favorable" },
+            { id: 11, text: "Saya menentukan pilihan setelah lulus SMK tanpa memikirkan kebutuhan saya di masa depan.", aspect: "SI", type: "Unfavorable" },
+            { id: 12, text: "Saya tidak memikirkan tanggung jawab saya di keluarga saat menentukan pilihan setelah lulus SMK.", aspect: "SI", type: "Unfavorable" },
+            { id: 13, text: "Saya belum tahu bidang pekerjaan atau jurusan kuliah yang cocok dengan minat saya.", aspect: "SI", type: "Unfavorable" },
+            { id: 14, text: "Saya tidak mencari tahu syarat masuk kuliah maupun syarat melamar kerja.", aspect: "SI", type: "Unfavorable" },
+            { id: 15, text: "Saya merasa belum perlu mencari informasi tentang kuliah atau pekerjaan sebelum lulus SMK.", aspect: "CI", type: "Unfavorable" },
+            { id: 16, text: "Saya merasa mencari informasi tentang kampus dan pekerjaan tidak ada gunanya untuk masa depan saya.", aspect: "CI", type: "Unfavorable" },
+            { id: 17, text: "Saya tidak tahu ke mana atau kepada siapa saya bisa mencari informasi tentang pilihan kuliah atau bekerja.", aspect: "CI", type: "Unfavorable" },
+            { id: 18, text: "Saya tidak melakukan persiapan untuk kuliah atau bekerja setelah lulus SMK.", aspect: "CI", type: "Unfavorable" },
+            { id: 19, text: "Saya tidak berusaha mencari tahu kemampuan dan syarat yang diperlukan untuk kuliah atau bekerja.", aspect: "INT", type: "Unfavorable" },
+            { id: 20, text: "Saya menentukan pilihan kuliah atau bekerja tanpa memikirkan minat dan kemampuan saya.", aspect: "INT", type: "Unfavorable" }
+        ];
+
+        const LIKERT_OPTIONS = [
+            { value: 4, code: "SS", label: "Sangat Setuju" },
+            { value: 3, code: "S",  label: "Setuju" },
+            { value: 2, code: "TS", label: "Tidak Setuju" },
+            { value: 1, code: "STS", label: "Sangat Tidak Setuju" }
+        ];
+
+        // 2. STATE APLIKASI
+        const STORAGE_RECORDS_KEY = 'karir_smk_records_v1';
+        const STORAGE_GAS_URL_KEY = 'karir_smk_gas_url_v1';
+        const ADMIN_PIN = '123456';
+
+        let currentBio = null;
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(QUESTIONS.length).fill(null);
+        let isAdminLoggedIn = false;
+
+        // 3. INISIALISASI SAAT HALAMAN DIMUAT
+        window.addEventListener('DOMContentLoaded', () => {
+            initGasUrlFromParams();
+            updateConnectionStatus();
+            loadSavedProfilePhotos();
+            initMinatView();
+            initBakatView();
+            init3DHeroModel();
+            navigateTo('beranda');
+        });
+
+        // 3B. VISUALISASI 3D INTERAKTIF (THREE.JS - TRAIT & FACTOR)
+        function init3DHeroModel() {
+            const container = document.getElementById('three-hero-container');
+            if (!container || typeof THREE === 'undefined') return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+            camera.position.set(0, 0.6, 5.4);
+
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.innerHTML = '';
+            container.appendChild(renderer.domElement);
+
+            // Pencahayaan 3D
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.75);
+            scene.add(ambientLight);
+            const dirLight1 = new THREE.DirectionalLight(0xffffff, 1.1);
+            dirLight1.position.set(4, 6, 5);
+            scene.add(dirLight1);
+            const dirLight2 = new THREE.DirectionalLight(0xF59E0B, 0.6);
+            dirLight2.position.set(-4, -3, 3);
+            scene.add(dirLight2);
+
+            const rootGroup = new THREE.Group();
+            scene.add(rootGroup);
+
+            // Inti 3D: Integrasi SI-CI (Icosahedron Emas / Amber)
+            const coreGeo = new THREE.IcosahedronGeometry(0.85, 0);
+            const coreMat = new THREE.MeshStandardMaterial({
+                color: 0xF59E0B,
+                roughness: 0.25,
+                metalness: 0.35
+            });
+            const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+            rootGroup.add(coreMesh);
+
+            // Cincin Orbit 1: Informasi Diri (SI - Biru Muda)
+            const ring1Geo = new THREE.TorusGeometry(1.55, 0.06, 16, 64);
+            const ring1Mat = new THREE.MeshStandardMaterial({ color: 0x60A5FA, roughness: 0.3, metalness: 0.2 });
+            const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
+            ring1.rotation.x = Math.PI / 3;
+            ring1.rotation.y = Math.PI / 6;
+            rootGroup.add(ring1);
+
+            // Satelit SI (Bola)
+            const sat1 = new THREE.Mesh(
+                new THREE.SphereGeometry(0.22, 24, 24),
+                new THREE.MeshStandardMaterial({ color: 0x93C5FD, roughness: 0.2 })
+            );
+            sat1.position.set(1.55, 0, 0);
+            ring1.add(sat1);
+
+            // Cincin Orbit 2: Informasi Karier (CI - Putih)
+            const ring2Geo = new THREE.TorusGeometry(1.9, 0.055, 16, 64);
+            const ring2Mat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.3, metalness: 0.2 });
+            const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
+            ring2.rotation.x = -Math.PI / 3;
+            ring2.rotation.y = -Math.PI / 5;
+            rootGroup.add(ring2);
+
+            // Satelit CI (Kubus)
+            const sat2 = new THREE.Mesh(
+                new THREE.BoxGeometry(0.32, 0.32, 0.32),
+                new THREE.MeshStandardMaterial({ color: 0xFBBF24, roughness: 0.25 })
+            );
+            sat2.position.set(-1.9, 0, 0);
+            ring2.add(sat2);
+
+            // Interaksi Rotasi Mouse & Sentuh
+            let isDragging = false;
+            let prevX = 0;
+            let prevY = 0;
+
+            const onPointerDown = (x, y) => { isDragging = true; prevX = x; prevY = y; };
+            const onPointerMove = (x, y) => {
+                if (!isDragging) return;
+                rootGroup.rotation.y += (x - prevX) * 0.01;
+                rootGroup.rotation.x += (y - prevY) * 0.01;
+                prevX = x;
+                prevY = y;
+            };
+            const onPointerUp = () => { isDragging = false; };
+
+            container.addEventListener('mousedown', e => onPointerDown(e.clientX, e.clientY));
+            window.addEventListener('mousemove', e => onPointerMove(e.clientX, e.clientY));
+            window.addEventListener('mouseup', onPointerUp);
+
+            container.addEventListener('touchstart', e => {
+                if (e.touches.length === 1) onPointerDown(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            container.addEventListener('touchmove', e => {
+                if (e.touches.length === 1) onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            container.addEventListener('touchend', onPointerUp);
+
+            // Responsif saat ukuran layar berubah
+            window.addEventListener('resize', () => {
+                if (!container.clientWidth || !container.clientHeight) return;
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+
+            // Loop Animasi 3D
+            function animate3D() {
+                requestAnimationFrame(animate3D);
+                if (!isDragging) {
+                    rootGroup.rotation.y += 0.005;
+                }
+                coreMesh.rotation.x += 0.008;
+                coreMesh.rotation.y -= 0.006;
+                ring1.rotation.z += 0.012;
+                ring2.rotation.z -= 0.01;
+                sat2.rotation.x += 0.02;
+                sat2.rotation.y += 0.02;
+                renderer.render(scene, camera);
+            }
+            animate3D();
+        }
+
+        function initGasUrlFromParams() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const gasParam = params.get('gas');
+                if (gasParam && gasParam.startsWith('https://script.google.com/')) {
+                    localStorage.setItem(STORAGE_GAS_URL_KEY, gasParam);
+                }
+            } catch (e) {}
+        }
+
+        window.addEventListener('online', () => {
+            updateConnectionStatus();
+            syncPendingData(false);
+        });
+        window.addEventListener('offline', updateConnectionStatus);
+
+        function updateConnectionStatus() {
+            const badge = document.getElementById('sync-status-badge');
+            const text = document.getElementById('sync-status-text');
+            if (!badge || !text) return;
+
+            if (navigator.onLine) {
+                badge.className = "hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200";
+                badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-blue-500"></span><span>Online</span>';
+            } else {
+                badge.className = "hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200";
+                badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>Offline (Lokal)</span>';
+            }
+        }
+
+        // 4. NAVIGASI SPA MULTI-VIEW
+        function navigateTo(viewName) {
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`view-${viewName}`);
+            if (target) target.classList.remove('hidden');
+
+            // Update active state tombol navigasi
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.nav === viewName) {
+                    btn.classList.add('bg-blue-50', 'text-primary', 'font-semibold');
+                } else {
+                    btn.classList.remove('bg-blue-50', 'text-primary', 'font-semibold');
+                }
+            });
+
+            // Tutup mobile menu jika terbuka
+            document.getElementById('mobile-menu').classList.add('hidden');
+
+            if (viewName === 'perencanaan') {
+                resetPerencanaanToForm();
+            } else if (viewName === 'admin') {
+                if (isAdminLoggedIn) {
+                    refreshAdminDashboard();
+                }
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-blue-800 text-white border-blue-600',
+                error: 'bg-red-800 text-white border-red-600',
+                warning: 'bg-amber-800 text-white border-amber-600',
+                info: 'bg-slate-900 text-white border-slate-700'
+            };
+            toast.className = `pointer-events-auto px-4 py-3 rounded-[14px] shadow-lg border text-xs sm:text-sm font-medium flex items-center gap-2.5 fade-in ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="fa-solid fa-circle-info"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // 5. LOGIKA KUIS PERENCANAAN KARIER (20 SOAL & SKORING TRAIT & FACTOR)
+        function resetPerencanaanToForm() {
+            document.getElementById('step-biodata').classList.remove('hidden');
+            document.getElementById('step-quiz').classList.add('hidden');
+            document.getElementById('step-result').classList.add('hidden');
+        }
+
+        function startQuiz(e) {
+            e.preventDefault();
+            const nama = document.getElementById('input-nama').value.trim();
+            const sekolah = document.getElementById('input-sekolah').value.trim();
+            const kelas = document.getElementById('input-kelas').value;
+            const jurusan = document.getElementById('input-jurusan').value.trim();
+
+            if (!nama || !sekolah || !kelas || !jurusan) {
+                showToast('Harap lengkapi seluruh kolom identitas!', 'warning');
+                return;
+            }
+
+            currentBio = { nama, sekolah, kelas, jurusan };
+            currentQuestionIndex = 0;
+            userAnswers = new Array(QUESTIONS.length).fill(null);
+
+            document.getElementById('step-biodata').classList.add('hidden');
+            document.getElementById('step-quiz').classList.remove('hidden');
+            document.getElementById('step-result').classList.add('hidden');
+
+            renderCurrentQuestion();
+        }
+
+        function renderCurrentQuestion() {
+            const q = QUESTIONS[currentQuestionIndex];
+            const total = QUESTIONS.length;
+            const pct = Math.round(((currentQuestionIndex + 1) / total) * 100);
+
+            document.getElementById('q-current').textContent = currentQuestionIndex + 1;
+            document.getElementById('q-percent').textContent = `${pct}%`;
+            document.getElementById('q-progress-bar').style.width = `${pct}%`;
+            document.getElementById('q-text').textContent = q.text;
+
+            const optionsContainer = document.getElementById('q-options');
+            optionsContainer.innerHTML = '';
+
+            LIKERT_OPTIONS.forEach(opt => {
+                const isSelected = userAnswers[currentQuestionIndex] === opt.value;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectAnswer(opt.value);
+                btn.className = `option-card w-full p-4 text-left flex items-center justify-between bg-white ${isSelected ? 'selected' : ''}`;
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${isSelected ? 'bg-primary text-white' : 'bg-gray-100 text-gray-700'}">
+                            ${opt.code}
+                        </span>
+                        <span class="text-sm sm:text-base">${opt.label}</span>
+                    </div>
+                    <i class="fa-solid ${isSelected ? 'fa-circle-check text-primary' : 'fa-circle text-gray-200'} text-lg"></i>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Tombol Kembali & Lanjut
+            document.getElementById('btn-prev-q').disabled = currentQuestionIndex === 0;
+            document.getElementById('btn-prev-q').style.opacity = currentQuestionIndex === 0 ? '0.4' : '1';
+
+            const btnNext = document.getElementById('btn-next-q');
+            btnNext.disabled = userAnswers[currentQuestionIndex] === null;
+            document.getElementById('btn-next-text').textContent = (currentQuestionIndex === total - 1) ? 'Lihat Hasil' : 'Lanjut';
+        }
+
+        function selectAnswer(val) {
+            userAnswers[currentQuestionIndex] = val;
+            renderCurrentQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderCurrentQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (userAnswers[currentQuestionIndex] === null) return;
+            if (currentQuestionIndex < QUESTIONS.length - 1) {
+                currentQuestionIndex++;
+                renderCurrentQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            let si = 0; // maks 32 (8 item)
+            let ci = 0; // maks 32 (8 item)
+            let intScore = 0; // maks 16 (4 item)
+
+            QUESTIONS.forEach((q, idx) => {
+                const raw = userAnswers[idx];
+                const score = (q.type === 'Favorable') ? raw : (5 - raw);
+                if (q.aspect === 'SI') si += score;
+                else if (q.aspect === 'CI') ci += score;
+                else if (q.aspect === 'INT') intScore += score;
+            });
+
+            const total = si + ci + intScore; // rentang 20-80
+            const percentage = Number(((total / 80) * 100).toFixed(2));
+
+            let category = '';
+            let interpretation = '';
+            if (percentage >= 81.25) {
+                category = 'Sangat Baik';
+                interpretation = 'Pemahaman sangat matang; susun langkah konkret menuju kuliah atau bekerja.';
+            } else if (percentage >= 62.5) {
+                category = 'Baik';
+                interpretation = 'Pemahaman baik; lengkapi aspek yang masih lemah agar keputusan semakin mantap.';
+            } else if (percentage >= 43.75) {
+                category = 'Cukup';
+                interpretation = 'Perlu eksplorasi diri dan pencarian informasi karier yang lebih mendalam.';
+            } else {
+                category = 'Perlu Dikembangkan';
+                interpretation = 'Perlu pendampingan intensif, mulai dari mengenali minat dasar.';
+            }
+
+            // Hitung persentase tiap aspek untuk rekomendasi (2 aspek terendah)
+            const aspectRatios = [
+                {
+                    code: 'SI',
+                    pct: (si / 32) * 100,
+                    rec: 'Informasi Diri (SI): Lakukan tes minat/bakat secara berkala dan jadwalkan diskusi bersama Guru BK untuk mengenali potensi diri.'
+                },
+                {
+                    code: 'CI',
+                    pct: (ci / 32) * 100,
+                    rec: 'Informasi Karier (CI): Telusuri situs resmi perguruan tinggi, ikuti kegiatan job fair/expo kampus, dan berdiskusi dengan alumni SMK.'
+                },
+                {
+                    code: 'INT',
+                    pct: (intScore / 16) * 100,
+                    rec: 'Integrasi SI–CI (INT): Bandingkan syarat masuk jurusan kuliah atau kualifikasi lowongan kerja dengan minat dan kemampuan Anda, lalu susun Rencana A dan Rencana B.'
+                }
+            ];
+
+            aspectRatios.sort((a, b) => a.pct - b.pct);
+            const recommendations = [aspectRatios[0].rec, aspectRatios[1].rec];
+
+            const now = new Date();
+            const timestamp = now.toLocaleString('id-ID', {
+                day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+            });
+
+            const record = {
+                id: 'KSMK-' + Date.now(),
+                timestamp,
+                nama: currentBio.nama,
+                sekolah: currentBio.sekolah,
+                kelas: currentBio.kelas,
+                jurusan: currentBio.jurusan,
+                si,
+                ci,
+                intScore,
+                total,
+                percentage,
+                category,
+                interpretation,
+                recommendations,
+                answers: [...userAnswers],
+                synced: false
+            };
+
+            saveRecordLocally(record);
+            displayResultCard(record);
+            syncPendingData(false);
+        }
+
+        function displayResultCard(rec) {
+            document.getElementById('step-quiz').classList.add('hidden');
+            document.getElementById('step-result').classList.remove('hidden');
+
+            document.getElementById('res-nama').textContent = rec.nama;
+            document.getElementById('res-info').textContent = `${rec.sekolah} • Kelas ${rec.kelas} • ${rec.jurusan}`;
+            document.getElementById('res-waktu').textContent = rec.timestamp;
+            document.getElementById('res-kategori').textContent = rec.category;
+            document.getElementById('res-interpretasi').textContent = rec.interpretation;
+            document.getElementById('res-persentase').textContent = `${rec.percentage}%`;
+            document.getElementById('res-skor-total').textContent = `Skor: ${rec.total} / 80`;
+
+            const siPct = ((rec.si / 32) * 100).toFixed(1);
+            const ciPct = ((rec.ci / 32) * 100).toFixed(1);
+            const intPct = ((rec.intScore / 16) * 100).toFixed(1);
+
+            document.getElementById('res-si-label').textContent = `${rec.si} / 32 (${siPct}%)`;
+            document.getElementById('res-si-bar').style.width = `${siPct}%`;
+
+            document.getElementById('res-ci-label').textContent = `${rec.ci} / 32 (${ciPct}%)`;
+            document.getElementById('res-ci-bar').style.width = `${ciPct}%`;
+
+            document.getElementById('res-int-label').textContent = `${rec.intScore} / 16 (${intPct}%)`;
+            document.getElementById('res-int-bar').style.width = `${intPct}%`;
+
+            const recList = document.getElementById('res-rekomendasi-list');
+            recList.innerHTML = rec.recommendations.map(r => `<li>${r}</li>`).join('');
+        }
+
+        function downloadResultPNG() {
+            const card = document.getElementById('printable-card');
+            if (typeof html2canvas === 'undefined') {
+                showToast('Library ekspor gambar belum siap.', 'error');
+                return;
+            }
+            showToast('Menyiapkan gambar kartu hasil...', 'info');
+            html2canvas(card, { scale: 2, backgroundColor: '#FFFFFF' }).then(canvas => {
+                const link = document.createElement('a');
+                const safeName = (currentBio?.nama || 'Siswa').replace(/[^a-zA-Z0-9]/g, '_');
+                link.download = `Kartu_Karier_${safeName}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                showToast('Kartu hasil (.PNG) berhasil diunduh!', 'success');
+            }).catch(() => {
+                showToast('Gagal membuat gambar kartu.', 'error');
+            });
+        }
+
+        // 6. PENYIMPANAN LOKAL & SINKRONISASI GOOGLE SHEETS
+        function getRecords() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_RECORDS_KEY) || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveRecords(records) {
+            localStorage.setItem(STORAGE_RECORDS_KEY, JSON.stringify(records));
+        }
+
+        function saveRecordLocally(record) {
+            const records = getRecords();
+            records.unshift(record);
+            saveRecords(records);
+        }
+
+        async function syncPendingData(manual = false) {
+            const gasUrl = localStorage.getItem(STORAGE_GAS_URL_KEY) || '';
+            const records = getRecords();
+            const pending = records.filter(r => !r.synced);
+
+            if (!gasUrl) {
+                if (manual) showToast('URL Google Apps Script belum diatur.', 'warning');
+                return;
+            }
+            if (!navigator.onLine) {
+                if (manual) showToast('Perangkat sedang offline. Data akan dikirim saat online.', 'warning');
+                return;
+            }
+            if (pending.length === 0) {
+                if (manual) showToast('Semua data sudah tersinkronisasi!', 'success');
+                return;
+            }
+
+            if (manual) showToast(`Mengirim ${pending.length} data ke Google Sheets...`, 'info');
+
+            for (const item of pending) {
+                try {
+                    await fetch(gasUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(item)
+                    });
+                    item.synced = true;
+                } catch (err) {
+                    console.error('Gagal sync:', err);
+                }
+            }
+
+            saveRecords(records);
+            const note = document.getElementById('res-sync-note');
+            if (note) note.textContent = 'Tersinkronisasi ke Google Sheets';
+            if (isAdminLoggedIn) refreshAdminDashboard();
+            if (manual) showToast('Sinkronisasi ke Google Sheets selesai!', 'success');
+        }
+
+        async function fetchFromGoogleSheets() {
+            const gasUrl = localStorage.getItem(STORAGE_GAS_URL_KEY) || '';
+            if (!gasUrl) {
+                showToast('Masukkan dan simpan URL Google Apps Script terlebih dahulu.', 'warning');
+                return;
+            }
+            showToast('Menarik data terbaru dari Google Sheets...', 'info');
+            try {
+                const res = await fetch(gasUrl);
+                const cloudData = await res.json();
+                if (Array.isArray(cloudData)) {
+                    const localRecords = getRecords();
+                    const map = new Map();
+                    localRecords.forEach(r => map.set(r.id, r));
+                    cloudData.forEach(c => map.set(c.id, { ...c, synced: true }));
+                    saveRecords(Array.from(map.values()));
+                    refreshAdminDashboard();
+                    showToast(`Berhasil memuat ${cloudData.length} data dari Google Sheets!`, 'success');
+                }
+            } catch (err) {
+                showToast('Gagal membaca data GET dari Apps Script. Pastikan akses Web App diset ke "Siapa saja (Anyone)".', 'error');
+            }
+        }
+
+        // 7. TES MINAT & TES BAKAT (PELENGKAP EKSPLORASI DIRI)
+        const MINAT_ITEMS = [
+            { id: 'm1', text: 'Merakit, memperbaiki mesin, peralatan elektronik, atau bekerja di lapangan teknis.', area: 'Teknis & Praktis (Realistic)', desc: 'Cocok untuk bidang teknik mesin, otomotif, kelistrikan, konstruksi, atau politeknik rekayasa.' },
+            { id: 'm2', text: 'Menganalisis data, memecahkan masalah logika, pemrograman, atau eksperimen sains.', area: 'Analitis & Investigatif (Investigative)', desc: 'Cocok untuk bidang IT, rekayasa perangkat lunak, analis laboratorium, atau jurusan teknik informatika.' },
+            { id: 'm3', text: 'Membuat desain grafis, konten kreatif, fotografi, atau merancang produk inovatif.', area: 'Kreatif & Desain (Artistic)', desc: 'Cocok untuk desain komunikasi visual (DKV), multimedia, arsitektur, atau industri kreatif.' },
+            { id: 'm4', text: 'Membantu orang lain, mengajar, bekerja dalam tim pelayanan, atau komunikasi publik.', area: 'Sosial & Pelayanan (Social)', desc: 'Cocok untuk bidang pendidikan, keperawatan, perhotelan, pariwisata, atau humas.' },
+            { id: 'm5', text: 'Berwirausaha, memimpin proyek, bernegosiasi, atau mengelola pemasaran bisnis.', area: 'Bisnis & Kepemimpinan (Enterprising)', desc: 'Cocok untuk manajemen bisnis, pemasaran digital, kewirausahaan, atau administrasi niaga.' },
+            { id: 'm6', text: 'Mengelola pembukuan keuangan, mengarsipkan dokumen secara rapi, dan bekerja terstruktur.', area: 'Administrasi & Keuangan (Conventional)', desc: 'Cocok untuk akuntansi, perbankan, administrasi perkantoran, atau manajemen logistik.' }
+        ];
+
+        function initMinatView() {
+            const box = document.getElementById('minat-quiz-container');
+            if (!box) return;
+            box.innerHTML = MINAT_ITEMS.map(item => `
+                <label class="option-card p-4 flex items-center gap-3 bg-white">
+                    <input type="checkbox" name="minat-opt" value="${item.id}" class="w-5 h-5 accent-primary rounded">
+                    <span class="text-sm text-gray-800">${item.text}</span>
+                </label>
+            `).join('');
+        }
+
+        function resetMinat() {
+            document.querySelectorAll('input[name="minat-opt"]').forEach(cb => cb.checked = false);
+            document.getElementById('minat-result-box').classList.add('hidden');
+        }
+
+        function calculateMinat() {
+            const checked = Array.from(document.querySelectorAll('input[name="minat-opt"]:checked'));
+            if (checked.length === 0) {
+                showToast('Pilih minimal satu aktivitas yang Anda sukai.', 'warning');
+                return;
+            }
+            const firstMatch = MINAT_ITEMS.find(i => i.id === checked[0].value);
+            const allAreas = checked.map(c => MINAT_ITEMS.find(i => i.id === c.value).area).join(' & ');
+            document.getElementById('minat-result-title').textContent = allAreas;
+            document.getElementById('minat-result-desc').textContent = firstMatch.desc;
+            document.getElementById('minat-result-box').classList.remove('hidden');
+        }
+
+        const BAKAT_ITEMS = [
+            { id: 'b1', text: 'Cepat memahami hitungan angka, anggaran keuangan, dan logika matematika.', area: 'Bakat Numerik & Logis', desc: 'Potensi kuat untuk jurusan Akuntansi, Keuangan, Statistika, maupun Teknik.' },
+            { id: 'b2', text: 'Terampil menggunakan alat kerja, perangkat keras, maupun praktik bengkel/laboratorium.', area: 'Bakat Mekanik & Kinestetik', desc: 'Potensi kuat untuk vokasi industri, manufaktur, otomasi, dan teknisi profesional.' },
+            { id: 'b3', text: 'Mampu menyampaikan ide secara lisan maupun tulisan dengan jelas dan persuasif.', area: 'Bakat Verbal & Komunikasi', desc: 'Potensi kuat untuk bidang pemasaran, layanan pelanggan, administrasi, dan komunikasi.' },
+            { id: 'b4', text: 'Mudah membayangkan bentuk ruang, tata letak visual, dan komposisi warna.', area: 'Bakat Spasial & Visual', desc: 'Potensi kuat untuk desain produk, teknik gambar bangunan, multimedia, dan animasi.' }
+        ];
+
+        function initBakatView() {
+            const box = document.getElementById('bakat-quiz-container');
+            if (!box) return;
+            box.innerHTML = BAKAT_ITEMS.map(item => `
+                <label class="option-card p-4 flex items-center gap-3 bg-white">
+                    <input type="checkbox" name="bakat-opt" value="${item.id}" class="w-5 h-5 accent-primary rounded">
+                    <span class="text-sm text-gray-800">${item.text}</span>
+                </label>
+            `).join('');
+        }
+
+        function resetBakat() {
+            document.querySelectorAll('input[name="bakat-opt"]').forEach(cb => cb.checked = false);
+            document.getElementById('bakat-result-box').classList.add('hidden');
+        }
+
+        function calculateBakat() {
+            const checked = Array.from(document.querySelectorAll('input[name="bakat-opt"]:checked'));
+            if (checked.length === 0) {
+                showToast('Pilih minimal satu pernyataan bakat yang sesuai dengan diri Anda.', 'warning');
+                return;
+            }
+            const firstMatch = BAKAT_ITEMS.find(i => i.id === checked[0].value);
+            const allAreas = checked.map(c => BAKAT_ITEMS.find(i => i.id === c.value).area).join(', ');
+            document.getElementById('bakat-result-title').textContent = allAreas;
+            document.getElementById('bakat-result-desc').textContent = firstMatch.desc;
+            document.getElementById('bakat-result-box').classList.remove('hidden');
+        }
+
+        // 8. PROFIL PENGEMBANG (UNGGAH FOTO LOKAL)
+        function updateProfilePhoto(devKey, inputEl) {
+            const file = inputEl.files && inputEl.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                const img = document.getElementById(`foto-${devKey}`);
+                if (img) img.src = dataUrl;
+                try {
+                    localStorage.setItem(`karir_smk_foto_${devKey}`, dataUrl);
+                    showToast('Foto profil berhasil diperbarui!', 'success');
+                } catch (err) {
+                    showToast('Foto ditampilkan sementara (ukuran file terlalu besar untuk disimpan permanen).', 'warning');
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function loadSavedProfilePhotos() {
+            ['devi', 'sasmita', 'diah'].forEach(key => {
+                const saved = localStorage.getItem(`karir_smk_foto_${key}`);
+                if (saved) {
+                    const img = document.getElementById(`foto-${key}`);
+                    if (img) img.src = saved;
+                }
+            });
+        }
+
+        // 9. PANEL ADMIN, FILTER, DETAIL JAWABAN & EKSPOR EXCEL
+        function verifyAdminPin(e) {
+            e.preventDefault();
+            const pin = document.getElementById('admin-pin-input').value.trim();
+            if (pin === ADMIN_PIN) {
+                isAdminLoggedIn = true;
+                document.getElementById('admin-login-box').classList.add('hidden');
+                document.getElementById('admin-dashboard-content').classList.remove('hidden');
+                document.getElementById('admin-pin-input').value = '';
+                refreshAdminDashboard();
+                showToast('Selamat datang di Panel Admin!', 'success');
+            } else {
+                showToast('PIN tidak sesuai. Silakan coba lagi.', 'error');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            document.getElementById('admin-login-box').classList.remove('hidden');
+            document.getElementById('admin-dashboard-content').classList.add('hidden');
+        }
+
+        function refreshAdminDashboard() {
+            const records = getRecords();
+            const pendingCount = records.filter(r => !r.synced).length;
+            const sangatBaikCount = records.filter(r => r.category === 'Sangat Baik').length;
+            const avgPct = records.length > 0
+                ? (records.reduce((acc, r) => acc + Number(r.percentage || 0), 0) / records.length).toFixed(1)
+                : 0;
+
+            document.getElementById('stat-total').textContent = records.length;
+            document.getElementById('stat-avg').textContent = `${avgPct}%`;
+            document.getElementById('stat-sangat-baik').textContent = sangatBaikCount;
+            document.getElementById('stat-pending').textContent = pendingCount;
+            document.getElementById('pending-count').textContent = pendingCount;
+
+            const savedUrl = localStorage.getItem(STORAGE_GAS_URL_KEY) || '';
+            document.getElementById('gas-url-input').value = savedUrl;
+
+            renderAdminTable();
+        }
+
+        function renderAdminTable() {
+            const records = getRecords();
+            const filterKat = document.getElementById('filter-kategori').value;
+            const search = document.getElementById('filter-search').value.toLowerCase().trim();
+            const tbody = document.getElementById('admin-table-body');
+
+            const filtered = records.filter(r => {
+                const matchKat = (filterKat === 'ALL') || (r.category === filterKat);
+                const matchSearch = !search ||
+                    (r.nama && r.nama.toLowerCase().includes(search)) ||
+                    (r.sekolah && r.sekolah.toLowerCase().includes(search)) ||
+                    (r.jurusan && r.jurusan.toLowerCase().includes(search));
+                return matchKat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-textsec">Belum ada data responden yang sesuai filter.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(r => `
+                <tr class="hover:bg-gray-50/80">
+                    <td class="py-3 px-3">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-primary">${r.category}</span>
+                    </td>
+                    <td class="py-3 px-3">
+                        ${r.synced
+                            ? '<span class="text-xs font-semibold text-blue-600"><i class="fa-solid fa-cloud-check mr-1"></i>Terkirim</span>'
+                            : '<span class="text-xs font-semibold text-amber-600"><i class="fa-solid fa-clock mr-1"></i>Lokal</span>'}
+                    </td>
+                    <td class="py-3 px-3 text-right space-x-1">
+                        <button onclick="viewStudentAnswers('${r.id}')" title="Lihat Rincian Jawaban Q1-Q20" class="p-2 rounded-lg text-primary hover:bg-blue-50 cursor-pointer">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                        <button onclick="deleteSingleRecord('${r.id}')" title="Hapus Entri" class="p-2 rounded-lg text-red-500 hover:bg-red-50 cursor-pointer">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function viewStudentAnswers(id) {
+            const rec = getRecords().find(r => r.id === id);
+            if (!rec) return;
+
+            document.getElementById('modal-student-name').textContent = rec.nama;
+            document.getElementById('modal-student-meta').textContent = `${rec.sekolah} • Kelas ${rec.kelas} (${rec.jurusan}) • Skor: ${rec.total}/80 (${rec.percentage}%)`;
+
+            const listEl = document.getElementById('modal-answers-list');
+            const ans = rec.answers || [];
+
+            listEl.innerHTML = QUESTIONS.map((q, idx) => {
+                const raw = ans[idx];
+                const opt = LIKERT_OPTIONS.find(o => o.value === raw);
+                const score = raw ? (q.type === 'Favorable' ? raw : 5 - raw) : '-';
+                return `
+                    <div class="p-3 rounded-[12px] bg-gray-50 border border-gray-200/70">
+                        <div class="flex items-center justify-between text-[11px] font-bold text-primary mb-1">
+                            <span>No. ${q.id} • Aspek ${q.aspect} (${q.type})</span>
+                            <span>Jawaban: ${opt ? opt.code + ' (' + opt.label + ')' : '-'} • Skor: ${score}</span>
+                        </div>
+                        <p class="text-gray-800">${q.text}</p>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('answer-detail-modal').classList.remove('hidden');
+        }
+
+        function closeAnswerModal() {
+            document.getElementById('answer-detail-modal').classList.add('hidden');
+        }
+
+        function deleteSingleRecord(id) {
+            const updated = getRecords().filter(r => r.id !== id);
+            saveRecords(updated);
+            refreshAdminDashboard();
+            showToast('Data responden berhasil dihapus.', 'info');
+        }
+
+        function clearAllRecords() {
+            saveRecords([]);
+            refreshAdminDashboard();
+            showToast('Seluruh data lokal berhasil dikosongkan.', 'info');
+        }
+
+        function saveGasUrl() {
+            const url = document.getElementById('gas-url-input').value.trim();
+            localStorage.setItem(STORAGE_GAS_URL_KEY, url);
+            showToast('URL Google Apps Script berhasil disimpan!', 'success');
+        }
+
+        async function testGasConnection() {
+            const url = document.getElementById('gas-url-input').value.trim();
+            if (!url) {
+                showToast('Masukkan URL Google Apps Script terlebih dahulu.', 'warning');
+                return;
+            }
+            showToast('Menguji koneksi ke Google Sheets...', 'info');
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                if (Array.isArray(data)) {
+                    showToast(`Koneksi Berhasil! Ditemukan ${data.length} baris data di Google Sheets.`, 'success');
+                } else {
+                    showToast('Koneksi merespons, namun format bukan array.', 'warning');
+                }
+            } catch (e) {
+                showToast('Gagal membaca respons GET. Pastikan akses Web App diset ke "Siapa saja (Anyone)".', 'error');
+            }
+        }
+
+        function toggleGasGuide() {
+            document.getElementById('gas-guide-box').classList.toggle('hidden');
+        }
+
+        function copyGasScriptCode() {
+            const code = document.getElementById('gas-script-template').textContent;
+            copyTextFallback(code, 'Kode Google Apps Script berhasil disalin!');
+        }
+
+        function copyShareableStudentLink() {
+            const gasUrl = document.getElementById('gas-url-input').value.trim() || localStorage.getItem(STORAGE_GAS_URL_KEY) || '';
+            if (!gasUrl) {
+                showToast('Simpan URL Google Apps Script terlebih dahulu sebelum menyalin link siswa.', 'warning');
+                return;
+            }
+            const baseUrl = window.location.origin + window.location.pathname;
+            const shareUrl = `${baseUrl}?gas=${encodeURIComponent(gasUrl)}`;
+            copyTextFallback(shareUrl, 'Link siswa terkoneksi Google Sheets berhasil disalin!');
+        }
+
+        function copyTextFallback(text, successMsg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg, 'success');
+            } catch (err) {
+                showToast('Gagal menyalin teks.', 'error');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function exportToExcel() {
+            const records = getRecords();
+            if (records.length === 0) {
+                showToast('Tidak ada data untuk diekspor.', 'warning');
+                return;
+            }
+            if (typeof XLSX === 'undefined') {
+                showToast('Library Excel belum siap.', 'error');
+                return;
+            }
+
+            const rows = records.map((r, index) => {
+                const rowObj = {
+                    'No': index + 1,
+                    'Waktu Tes': r.timestamp,
+                    'Nama Lengkap': r.nama,
+                    'Sekolah': r.sekolah,
+                    'Kelas': r.kelas,
+                    'Jurusan': r.jurusan,
+                    'Skor SI (Maks 32)': r.si,
+                    'Skor CI (Maks 32)': r.ci,
+                    'Skor INT (Maks 16)': r.intScore,
+                    'Skor Total (Maks 80)': r.total,
+                    'Persentase (%)': r.percentage,
+                    'Kategori': r.category,
+                    'Rekomendasi': (r.recommendations || []).join(' | ')
+                };
+                const ans = r.answers || [];
+                for (let i = 0; i < 20; i++) {
+                    rowObj[`Q${i + 1}`] = ans[i] !== undefined ? ans[i] : '';
+                }
+                return rowObj;
+            });
+
+            const worksheet = XLSX.utils.json_to_sheet(rows);
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, 'Rekap_Karier_SMK');
+            XLSX.writeFile(workbook, `Rekapitulasi_Perencanaan_Karier_SMK_${new Date().toISOString().slice(0, 10)}.xlsx`);
+            showToast('File rekapitulasi (.XLSX) berhasil diunduh!', 'success');
+        }
+    </script>
+</body>
+</html>
